@@ -18,6 +18,9 @@
     --wiki-editor-table-delimiter: #e1e1e1;
     --wiki-editor-table-key: #ffc077;
     --wiki-editor-table-value: #8ab4ff;
+    --wiki-editor-control-color: var(--dark-foreground);
+    --wiki-editor-control-border: var(--dark-border);
+    --wiki-editor-control-hover: var(--dark-primary);
 }
 body
 {

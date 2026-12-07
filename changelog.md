@@ -1,3 +1,8 @@
+v4.1a (2026-12-7)
+* Added Monaco Editor with autocomplete
+* Added edit helper
+* RecentChanges is more user friendly now
+
 v4.1 (2026-07-05)
 * Ported frontend to Nuxt.js
 * Automerge feature

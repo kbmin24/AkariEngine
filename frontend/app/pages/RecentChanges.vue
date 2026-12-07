@@ -68,7 +68,7 @@
                 <tbody>
                     <template v-for="change in changes"
                         :key="change.id ?? `${change.page}:${change.rev}:${change.createdAt}`">
-                        <tr>
+                        <tr class="recent-changes-entry" :class="{ 'has-comment': change.comment }">
                             <th scope="row" class="recent-changes-cell">
                                 <NuxtLink :to="pageLink(change.page)">{{ change.page }}</NuxtLink>
                                 <template v-if="change.rev">
@@ -78,18 +78,18 @@
                                 </template>
                                 <em v-else>({{ $t('pages.recentChanges.deleted') }})</em>
                             </th>
-                            <td class="recent-changes-cell">
+                            <td class="recent-changes-cell recent-changes-user">
                                 <UserTooltip :user="change.doneBy" />
                             </td>
-                            <td>
+                            <td class="recent-changes-action">
                                 {{ $t(actionI18nLookup(change.type)) }}
                                 (<span :class="byteChangeClass(change.bytechange)" class="fw-bold">
                                     {{ formatByteChange(change.bytechange) }}
                                 </span>)
                             </td>
-                            <td>{{ formatDate(change.createdAt) }}</td>
+                            <td class="recent-changes-date">{{ formatDate(change.createdAt) }}</td>
                         </tr>
-                        <tr v-if="change.comment">
+                        <tr v-if="change.comment" class="recent-changes-comment">
                             <td class="recent-changes-cell" colspan="4">{{ change.comment }}</td>
                         </tr>
                     </template>
@@ -265,6 +265,7 @@ watch([data, error], applyHeader)
 
 #recentChangesOptionsMenu {
     width: 18rem;
+    max-width: calc(100vw - 3rem);
     padding: 0.5rem 1rem;
 }
 
@@ -298,6 +299,82 @@ watch([data, error], applyHeader)
 
 .recent-changes-cell {
     overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+    .recent-changes-table-wrap {
+        min-height: 0;
+    }
+
+    .recent-changes-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .recent-changes-table, .recent-changes-table tbody,
+    .recent-changes-table tr, .recent-changes-table th, .recent-changes-table td {
+        display: block;
+    }
+
+    .recent-changes-table tr {
+        border-bottom: 1px solid var(--bs-table-border-color);
+        padding: 0.5rem 0;
+    }
+
+    .recent-changes-table tr.recent-changes-entry {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .recent-changes-date {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        color: var(--bs-secondary-color) !important;
+        font-size: 0.875em;
+    }
+
+    .recent-changes-user {
+        grid-column: 2;
+        grid-row: 2;
+        text-align: right;
+    }
+
+    .recent-changes-action {
+        grid-column: 1 / -1;
+        font-size: 0.875em;
+    }
+
+    .recent-changes-table tr.has-comment {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .recent-changes-table tr.recent-changes-comment {
+        padding-top: 0;
+    }
+
+    .recent-changes-comment td {
+        color: var(--bs-secondary-color) !important;
+        font-size: 0.875em;
+    }
+
+    .recent-changes-table th, .recent-changes-table td {
+        padding: 0.15rem 0.5rem;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .recent-changes-mobile-label {
+        display: inline;
+        font-weight: 600;
+    }
 }
 
 fieldset {
