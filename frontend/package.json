@@ -10,11 +10,17 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
     "@fortawesome/fontawesome-free": "^7.2.0",
+    "@lezer/highlight": "^1.2.5",
     "@nuxt/fonts": "^0.14.0",
     "@nuxtjs/i18n": "^10.4.0",
     "@pinia/nuxt": "^0.11.3",
     "bootstrap": "^5.3.8",
+    "codemirror": "^6.0.2",
     "nuxt": "^4.4.6",
     "pinia": "^3.0.4",
     "socket.io-client": "^4.8.3",

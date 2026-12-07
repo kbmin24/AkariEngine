@@ -62,7 +62,7 @@
 }
 
 /* 2nd last because we have ul, plus dedupe borders */
-#pageTools>*:nth-last-child(2) {
+#pageTools>*:nth-last-child(2):not(:first-child) {
     border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;
     border-left: none;
 }
@@ -70,10 +70,6 @@
 #pageTools>*:not(:first-child):not(:nth-last-child(2)):not(:last-child) {
     border-radius: 0;
     border-left: none;
-}
-
-#pageToolsDropdown {
-    border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;
 }
 
 .btn {

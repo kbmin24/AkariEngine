@@ -50,24 +50,29 @@ import PageTools from './components/PageTools.vue'
 import FloatingToolbox from './components/FloatingToolbox.vue'
 import RecentChangesSidebar from './components/RecentChangesSidebar.vue'
 import { useRcSidebarSetting } from './composables/useRcSidebarSetting.js'
+import { useDarkModeSetting } from './composables/useDarkModeSetting.js'
+import { darkModeMedia } from './composables/darkModeMedia.js'
 
 const { fetchMe } = useAuth()
 const store = useUserStore()
 const { header } = usePageHeader()
 const { value: rcSidebarEnabled, load: loadRcSidebarPreference } = useRcSidebarSetting()
+const { value: darkMode, load: loadDarkModePreference } = useDarkModeSetting()
 
 const satoboxVisible = ref(false)
 
-useHead({
+useHead(computed(() => ({
     link: [
         { rel: 'stylesheet', href: '/skins/GECWiki/css/mainview.css' },
         { rel: 'stylesheet', href: '/skins/GECWiki/css/rcsidebar.css' },
         { rel: 'stylesheet', href: '/skins/GECWiki/css/floatingToolbox.css' },
+        ...(darkModeMedia(darkMode.value) ? [{ rel: 'stylesheet', href: '/skins/GECWiki/css/dark.css', media: darkModeMedia(darkMode.value) }] : []),
     ],
-})
+})))
 
 onMounted(async () => {
     loadRcSidebarPreference()
+    loadDarkModePreference()
     await fetchMe()
 })
 </script>

@@ -37,8 +37,8 @@
                     <!-- main edit tab-->
                     <div class="tab-pane fade" :class="{ 'show active': activeTab === 'edit' }" id="edit-tab-pane"
                         role="tabpanel" tabindex="0">
-                        <textarea ref="editArea" v-model="content" class="form-control" id="editAreaBox"
-                            :placeholder="`Describe ${pagename} here...`" :disabled="data?.disabled"></textarea>
+                        <WikiTextEditor v-model="content" :placeholder="`Describe ${pagename} here...`"
+                            :disabled="data?.disabled" />
                     </div>
                     <!-- preview tab -->
                     <div class="tab-pane fade" :class="{ 'show active': activeTab === 'preview' }" id="preview-tab-pane"
@@ -88,10 +88,6 @@
 .editForm {
     height: 30rem;
     display: inline;
-}
-
-#editAreaBox {
-    height: 25rem;
 }
 
 #editTab {

@@ -6,6 +6,18 @@
     --dark-nav: #3b3b3b;
     --dark-nav-darker: #262626;
     --dark-primary: #244b75;
+    --bs-secondary-color: #b2bac7;
+    --bs-secondary-rgb: 178, 186, 199;
+    --wiki-editor-heading: #c4a1ff;
+    --wiki-editor-link: #8ab4ff;
+    --wiki-editor-category: #67d8ed;
+    --wiki-editor-macro: #ffc077;
+    --wiki-editor-formatting: #ff9cb0;
+    --wiki-editor-comment: #b2bac7;
+    --wiki-editor-code: #86e0a1;
+    --wiki-editor-table-delimiter: #e1e1e1;
+    --wiki-editor-table-key: #ffc077;
+    --wiki-editor-table-value: #8ab4ff;
 }
 body
 {
@@ -53,6 +65,30 @@ body .navbar
     background-color: var(--dark-background) !important;
     color: #b1b1b1 !important;
 }
+#searchinput::placeholder
+{
+    color: #b2bac7;
+    opacity: 1;
+}
+#searchBox .autocomplete-dropdown,
+#article .cm-tooltip-autocomplete
+{
+    background-color: var(--dark-nav-darker);
+    color: var(--dark-foreground);
+    border-color: var(--dark-border);
+}
+#searchBox .autocomplete-dropdown li,
+#article .cm-tooltip-autocomplete > ul > li
+{
+    color: var(--dark-foreground);
+}
+#searchBox .autocomplete-dropdown li:hover,
+#searchBox .autocomplete-dropdown li.active,
+#article .cm-tooltip-autocomplete > ul > li[aria-selected]
+{
+    background-color: var(--dark-primary);
+    color: #fff;
+}
 #searchSubmit
 {
     background-color: var(--dark-nav-darker) !important;
@@ -65,6 +101,17 @@ body .navbar
 .dropdown-menu
 {
     border: 1px solid var(--dark-border) !important;
+}
+#pageTools > .btn
+{
+    color: var(--dark-foreground);
+    border-color: var(--dark-border);
+}
+#pageTools > .btn:hover, #pageTools > .btn:focus-visible,
+#pageTools .dropdown-item:hover, #pageTools .dropdown-item:focus-visible
+{
+    background-color: var(--dark-primary) !important;
+    color: #fff !important;
 }
 .list-group-item
 {
@@ -87,6 +134,18 @@ body .navbar
 {
     border: 1px solid var(--dark-border) !important;
 }
+#toc, #toc .blackln
+{
+    color: var(--dark-foreground);
+}
+#toc a
+{
+    color: #8ab4ff;
+}
+#toc a:hover, #toc a:focus-visible
+{
+    color: #b8d2ff;
+}
 .rcTitle
 {
     color:  var(--dark-foreground) !important;
@@ -103,9 +162,21 @@ a:hover
 {
     color: var(--dark-foreground);
 }
-.table
+#article .table
 {
-    color: inherit;
+    --bs-table-color: var(--dark-foreground);
+    --bs-table-bg: var(--dark-background);
+    --bs-table-border-color: var(--dark-border);
+    --bs-success-rgb: 117, 211, 157;
+    --bs-danger-rgb: 255, 151, 163;
+}
+#article .ren-table
+{
+    --bs-table-bg: transparent;
+}
+#recentChangesOptionsMenu
+{
+    color: var(--dark-foreground);
 }
 tbody
 {
@@ -120,6 +191,32 @@ textarea, input[type=text], input[type=number], input[type=password]
     background-color: var(--dark-nav) !important;
     color: var(--dark-foreground) !important;
 }
+#article input[type=file]
+{
+    background-color: var(--dark-nav);
+    color: var(--dark-foreground);
+    border-color: var(--dark-border);
+}
+#article input[type=file]::file-selector-button
+{
+    background-color: var(--dark-nav-darker);
+    color: var(--dark-foreground);
+    border-color: var(--dark-border);
+}
+#article input[type=file]:not(:disabled):hover::file-selector-button
+{
+    background-color: var(--dark-primary);
+}
+#article .upload-image-preview-empty
+{
+    background-color: var(--dark-nav);
+    border-color: var(--dark-border);
+}
+.wiki-text-editor, .wiki-text-editor .cm-gutters
+{
+    background-color: var(--dark-nav);
+    color: var(--dark-foreground);
+}
 .captcha
 {
     background-color: var(--dark-foreground);
@@ -128,6 +225,31 @@ textarea, input[type=text], input[type=number], input[type=password]
 .card
 {
     background-color: var(--dark-nav);
+}
+#settingsTab
+{
+    --bs-nav-link-color: #b8d2ff;
+    --bs-nav-link-hover-color: #fff;
+    --bs-nav-tabs-border-color: var(--dark-border);
+    --bs-nav-tabs-link-hover-border-color: var(--dark-border);
+    --bs-nav-tabs-link-active-color: var(--dark-foreground);
+    --bs-nav-tabs-link-active-bg: var(--dark-background);
+    --bs-nav-tabs-link-active-border-color: var(--dark-border) var(--dark-border) var(--dark-background);
+}
+#settingsTabContent
+{
+    --bs-success-rgb: 117, 211, 157;
+    --bs-danger-rgb: 255, 151, 163;
+}
+#settingsTabContent .card
+{
+    color: var(--dark-foreground);
+    border-color: var(--dark-border);
+}
+#settingsTabContent input::placeholder
+{
+    color: #b2bac7;
+    opacity: 1;
 }
 #floatingToolbox > button
 {

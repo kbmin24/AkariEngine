@@ -381,6 +381,8 @@
 	"theme_choose_please": "테마를 선택하세요.",
 	"save": "저장",
 	"darkmode": "다크 모드",
+	"darkmode_enable": "사용",
+	"darkmode_disable": "사용하지 않음",
 	"lightmode": "라이트 모드",
 	"useSystemSettings": "시스템 설정 사용",
 	"darkmode_desc": "다크 모드 사용 여부를 설정할 수 있습니다(지원하는 테마에 한함). 이 설정은 기기에 귀속됩니다.",
